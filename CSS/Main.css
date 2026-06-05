@@ -1,0 +1,431 @@
+/* 🌌 إعداد الخلفية العامة */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background-color: #0d0d1a;
+  color: white;
+}
+
+/* 🎬 خلفية الـ Canvas */
+#binaryCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* 🧭 الهيدر */
+#header {
+  position: fixed;
+  width: 100%;
+  background: rgba(10, 10, 20, 0.088);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 40px;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+  height: 70px;
+  animation: headerFadeIn 1.2s ease forwards;
+}
+
+#logo {
+  position: absolute;
+  left: 20px; /* 🔹 قربت اللوجو من البداية */
+  width: 60px;
+  height: 60px;
+  background-color: aliceblue;
+  border-radius: 10%;
+  animation: logoPopIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 🔘 أزرار الهيدر */
+.btn-5 {
+  background: transparent;
+  color: #00c3ff;
+  border: 1.5px solid #00c3ff;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 15px rgba(0, 195, 255, 0.086);
+  margin-right: 70px;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: buttonDrop 0.8s ease forwards;
+}
+
+.btn-5:nth-child(2) { animation-delay: 0.2s; }
+.btn-5:nth-child(3) { animation-delay: 0.4s; }
+.btn-5:nth-child(4) { animation-delay: 0.6s; }
+
+.btn-5:hover {
+  background-color: #00c3ff;
+  color: #fff;
+  transform: scale(1.07);
+}
+
+#home-btn {
+  color: #fff;
+  font-size: larger;
+}
+/* 🎬 أنيميشن 3D عند الضغط */
+.btn-5:active {
+  transform: scale(0.95) rotateX(12deg) rotateY(5deg);
+  box-shadow: 0 4px 20px rgba(0, 195, 255, 0.4);
+  transition: transform 0.1s ease;
+}
+
+/* 🖼️ قسم الهيرو */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 140px;
+}
+
+.Cimg img {
+  width: 500px;
+  height: 360px;
+  border-radius: 30px;
+  margin-right: 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  animation: slideInLeft 1.2s ease-out;
+}
+
+.content {
+  max-width: 700px;
+}
+
+.main-heading {
+  font-size: 40px;
+  color: #00c3ff;
+  margin-bottom: 20px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* ✨ النصوص الأساسية */
+.description {
+  max-width: 720px;
+  margin: 18px 0;
+  padding: 0;
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ظهور النص سطر بسطر */
+.description .line {
+  display: block;
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: slideInLine 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.description .line:nth-child(1) { animation-delay: 0.1s; }
+.description .line:nth-child(2) { animation-delay: 0.25s; }
+.description .line:nth-child(3) { animation-delay: 0.4s; }
+.description .line:nth-child(4) { animation-delay: 0.55s; }
+.description .line:nth-child(5) { animation-delay: 0.7s; }
+.description .line:nth-child(6) { animation-delay: 0.85s; }
+.description .line:nth-child(7) { animation-delay: 1.0s; }
+
+/* 🧱 قسم المحتوى */
+.coursecontent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 180px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.coursecontent.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 📜 النص */
+.contenttxt {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.sub-heading {
+  font-size: 28px;
+  color: #00c3ff;
+  margin-bottom: 15px;
+}
+
+/* 📘 قائمة الكورس */
+.course-list {
+  list-style: none;
+  padding: 0;
+}
+
+.course-list li {
+  margin: 8px 0;
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: slideInLine 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.course-list li:nth-child(1) { animation-delay: 0.2s; }
+.course-list li:nth-child(2) { animation-delay: 0.35s; }
+.course-list li:nth-child(3) { animation-delay: 0.5s; }
+.course-list li:nth-child(4) { animation-delay: 0.65s; }
+.course-list li:nth-child(5) { animation-delay: 0.8s; }
+.course-list li:nth-child(6) { animation-delay: 0.95s; }
+.course-list li:nth-child(7) { animation-delay: 1.1s; }
+.course-list li:nth-child(8) { animation-delay: 1.25s; }
+.course-list li:nth-child(9) { animation-delay: 1.4s; }
+.course-list li:nth-child(10) { animation-delay: 1.55s; }
+.course-list li:nth-child(11) { animation-delay: 1.7s; }
+
+/* 🖼️ صورة المحتوى */
+.contentimg {
+  display: inline-block;
+  border-radius: 30px;
+  margin-left: 200px;
+  margin-bottom: 130px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transform: translateX(120px);
+  animation: fadeInRight 1.2s ease-out forwards;
+  animation-play-state: paused;
+  width: 500px;
+  height: 300px;
+  object-fit: cover; 
+}
+
+
+.contentimg img {
+  width: 500px;
+  height: 450px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* 🎓 مؤهلات المدرس */
+.Qualifications {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  margin-top: 200px;
+  margin-bottom: 100px;
+}
+
+.qualimg img {
+  width: 440px;
+  height: 370px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  margin-right: 100px;
+}
+
+.qualtxt {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* نفس تأثير الظهور السطر بسطر لقائمة المؤهلات */
+.qualtxt li {
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: fadeInRight 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.qualtxt li:nth-child(1) { animation-delay: 0.2s; }
+.qualtxt li:nth-child(2) { animation-delay: 0.35s; }
+.qualtxt li:nth-child(3) { animation-delay: 0.5s; }
+.qualtxt li:nth-child(4) { animation-delay: 0.65s; }
+.qualtxt li:nth-child(5) { animation-delay: 0.8s; }
+.qualtxt li:nth-child(6) { animation-delay: 0.95s; }
+.qualtxt li:nth-child(7) { animation-delay: 1.1s; }
+
+.qualimg {
+  animation: slideInLeft 1.2s ease-out;
+}
+
+.cerimg {
+  width: 500px;
+  height: 450px;
+  border-radius: 20px;
+  margin-left: 70px;
+  animation: fadeInRight 1.2s ease-out forwards;
+}
+
+.certxt {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-left: 100px;
+  animation: fadeSlideIn 1.2s ease-out forwards;
+}
+
+.Ourcertificate {
+  display: inline-flex;
+  transform: translateY(60px);
+  transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.Ourcertificate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.certxt li {
+  opacity: 0;
+  animation: fadeSlideIn 1s ease-out forwards;
+}
+
+.certxt li:nth-child(1) { animation-delay: 0.2s; }
+.certxt li:nth-child(2) { animation-delay: 0.35s; }
+.certxt li:nth-child(3) { animation-delay: 0.5s; }
+.certxt li:nth-child(4) { animation-delay: 0.65s; }
+.certxt li:nth-child(5) { animation-delay: 0.8s; }
+.certxt li:nth-child(6) { animation-delay: 0.95s; }
+.certxt li:nth-child(7) { animation-delay: 1.1s; }
+
+
+
+
+/* footer*/
+#footer {
+  padding: 20px;
+  background-color: rgba(1, 1, 9, 0.332);
+  color: #00c3ff;
+  font-size: 14px;
+  box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.5);
+  margin-top: 200px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-text {
+  font-size: 14px;
+}
+
+#Enroll-btn{
+  margin-left: 300px;
+  font-weight: bolder;
+  letter-spacing: 1px;
+}
+
+.contact-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 400px;
+}
+
+.contact-section strong {
+  font-size: 20px;
+}
+
+.contact-section a i {
+  font-size: 24px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.fa-facebook-f {
+  color: #286dc7; }
+.fa-facebook-f:hover {
+  color: #1040ff;
+  transform: scale(1.2);
+}
+
+.fa-twitter {
+  color: #1680c3;
+}
+.fa-twitter:hover {
+  color: #009dff;
+  transform: scale(1.2);
+}
+
+.fa-linkedin-in {
+  color: #025f91;
+}
+.fa-linkedin-in:hover {
+  color: #31adef;
+  transform: scale(1.2);
+}
+
+.fa-envelope {
+  color: #EA4335; 
+}
+.fa-envelope:hover {
+  color: #f72f0c;
+  transform: scale(1.2);
+}
+
+/* 🌈 الأنيميشنز */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  0% { opacity: 0; transform: translateX(100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-120px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* 💫 الأنيميشن الجديد لظهور النص سطر بسطر */
+@keyframes slideInLine {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ✨ أنيميشنات الهيدر */
+@keyframes headerFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logoPopIn {
+  0% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+  80% { transform: scale(1.1) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes buttonDrop {
+  0% { opacity: 0; transform: translateY(-30px) scale(0.95); }
+  70% { opacity: 1; transform: translateY(5px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+

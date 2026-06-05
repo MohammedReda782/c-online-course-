@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrollment</title>
+
+  <!-- 🌈 روابط التنسيق -->
+  <link rel="stylesheet" href="E:\MyProject\CSS\Main.css">
+  <link rel="stylesheet" href="E:\MyProject\CSS\Enroll.css">
+  <link rel="icon" href="E:\MyProject\IMAGES\tilted C++.png" type="image/x-icon">
+</head>
+
+<body>
+  <!-- 🎬 الخلفية -->
+  <canvas id="binaryCanvas"></canvas>
+
+  <!-- ⚙️ سكربت الخلفية -->
+  <script src="E:\MyProject\Javascript\Enroll.js" defer></script>
+
+  <!-- 🌐 الهيدر -->
+  <header id="header">
+    <img src="E:\MyProject\IMAGES\tilted C++.png" id="logo" alt="C++ Logo">
+    <a href="E:\MyProject\HTML\Main.html"><button class="btn-5" id="home-btn">Home</button></a>
+    <a href="E:\MyProject\HTML\Roadmap.html"><button class="btn-5">+ RoadMap</button></a>
+    <a href="E:\MyProject\HTML\AboutUs.html"><button class="btn-5">About Us</button></a>
+  </header>
+
+  <!-- 📝 قسم التسجيل -->
+  <div class="enroll-container">
+    <h1 class="enroll-heading"><bold>Enroll in the C++ Free Course</bold></h1>
+    <p class="enroll-description">Fill in your details below to join our free C++ learning program.</p>
+
+    <form id="enroll-form" class="enroll-form">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="country">Country:</label>
+      <input type="text" id="country" name="country" placeholder="Enter your country">
+
+      <label for="reason">What is your passion about C++?</label>
+      <textarea id="reason" name="reason" rows="4" placeholder="Tell us what motivates you..." required></textarea>
+
+      <button type="submit" class="btn-5" id="submit-btn">Submit Enrollment</button>
+    </form>
+
+    <div id="success-message" class="success-message">🎉 Thank you for enrolling! We'll contact you soon.</div>
+  </div>
+</body>
+</html>
